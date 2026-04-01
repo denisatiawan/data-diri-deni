@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Mahasiswa | Profesional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-blue: #0f172a;
+            --light-gray: #f1f5f9;
+            --accent-blue: #3b82f6;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --card-bg: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark-blue);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        nav {
+            background-color: rgba(15, 23, 42, 0.95);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #334155;
+        }
+
+        .nav-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 5px 10px;
+        }
+
+        .nav-link.active {
+            color: var(--accent-blue);
+            border-bottom: 2px solid var(--accent-blue);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #334155;
+            margin-bottom: 20px;
+            border: 4px solid var(--accent-blue);
+            object-fit: cover;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .card h3 {
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .card .meta {
+            font-size: 0.9rem;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 600px) {
+            .nav-container { gap: 10px; font-size: 0.9rem; }
+            .btn-group { flex-direction: column; }
+            .hero h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <span class="nav-link active" onclick="openTab(event, 'beranda')">Beranda</span>
+            <span class="nav-link" onclick="openTab(event, 'pendidikan')">Pendidikan</span>
+            <span class="nav-link" onclick="event, openTab(event, 'organisasi')">Organisasi</span>
+            <span class="nav-link" onclick="openTab(event, 'prestasi')">Prestasi</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="beranda" class="tab-content active">
+            <div class="hero">
+                <img src="https://uploads.onecompiler.io/44j3ghbk3/44j3gesha/IMG_20250805_133553.jpg" alt="Foto Profil" class="profile-img">
+                <h1>Deni Satiawan</h1>
+                <p>Saya adalah mahasiswa aktif pada Program Studi Fisika di Universitas Lampung. Saya memiliki ketertarikan besar pada pengembangan teknologi dan aktif dalam kegiatan sosial akademik.</p>
+                <div class="btn-group">
+                    <a href="https://wa.me/6285384909688" class="btn btn-primary" target="_blank">Hubungi via WhatsApp</a>
+                    <a href="https://www.instagram.com/dnistiawnnn?igsh=ZzkxM280OXVoNGt4" class="btn btn-secondary" target="_blank">Lihat Instagram</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="pendidikan" class="tab-content">
+            <h2 style="margin-bottom: 20px;">Riwayat Pendidikan</h2>
+            <div class="card">
+                <h3>Universitas Lampung</h3>
+                <div class="meta">Fisika | 2025 - Sekarang</div>
+                <p>IPK saat ini: 3.25/4.00.</p>
+            </div>
+            <div class="card">
+                <h3>MAN 1 Pesisir Barat</h3>
+                <div class="meta">IPA | 2022 - 2025</div>
+            </div>
+            <div class="card">
+                <h3>SMP N 3 Krui</h3>
+                <div class="meta">2019 - 2022</div>
+            </div>
+        </div>
+
+        <div id="organisasi" class="tab-content">
+            <h2 style="margin-bottom: 20px;">Pengalaman Organisasi</h2>
+            <div class="card">
+                <h3>Menteri Sekretaris Organisasi</h3>
+                <div class="meta">OSIS MAN 1 Pesisir Barat | 2022 - 2023</div>
+                <p>Bertanggung jawab dalam mengelola internal organisasi dan menjalin hubungan dengan pihak eksternal.</p>
+            </div>
+            <div class="card">
+                <h3>Presiden Siswa Madrasah</h3>
+                <div class="meta">OSIS MAN 1 Pesisir Barat | 2023 - 2024</div>
+                <p>Mengkoordinasi lebih dari 50 anggota untuk mensukseskan seluruh Program Kerja, Visi, serta Misi Organisasi.</p>
+            </div>
+            <div class="card">
+                <h3>Pimpinan Sidang 1</h3>
+                <div class="meta">MUBES MPK MAN 1 Pesisir Barat | 2024</div>
+            </div>
+            <div class="card">
+                <h3>Anggota Bidang Kaderisasi</h3>
+                <div class="meta">HIMAFI FMIPA UNILA | 2025 - 2026</div>
+            </div>
+        </div>
+
+        <div id="prestasi" class="tab-content">
+            <h2 style="margin-bottom: 20px;">Prestasi & Penghargaan</h2>
+            <div class="card">
+                <h3>Peserta KSM Fisika tingkat Kabupaten Pesisir Barat</h3>
+                <div class="meta">Tahun 2024</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, navlinks;
+
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+
+            navlinks = document.getElementsByClassName("nav-link");
+            for (i = 0; i < navlinks.length; i++) {
+                navlinks[i].classList.remove("active");
+            }
+
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+
+</body>
+</html>
